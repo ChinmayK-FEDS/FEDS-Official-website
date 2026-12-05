@@ -59,8 +59,9 @@ figure{margin:22px 0 0;padding:8px}
 figure img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 figcaption{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-top:8px;text-transform:uppercase}
 /* lists */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{border:1px solid #3A3A3A;padding:8px 14px;font-weight:600;font-size:14px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:18px;padding:0;list-style:none}
+.chip{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--body)}
+.chip::before{content:"";width:7px;height:7px;background:var(--red);flex:none}
 .award{margin-top:26px;padding:14px}
 .award .row{display:flex;align-items:center;gap:14px}
 .award .row img{width:56px;height:56px;border-radius:50%}
@@ -84,8 +85,11 @@ legend{font-weight:600;font-size:14px;margin-bottom:8px;padding:0}
 .person{background:var(--card);padding:18px}
 .role{font-family:"Barlow Semi Condensed",sans-serif;font-weight:600;font-size:13px;letter-spacing:.1em;color:var(--red);margin-top:2px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid #3A3A3A;text-decoration:none;font-weight:600;font-size:14px;color:#fff}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;background:#232323;border:1px solid #4A4A4A;text-decoration:none;font-weight:600;font-size:14px;color:#fff}
+.lk::after{content:"\2197";color:var(--red);font-weight:700}
 .lk:hover{border-color:#fff}
+.site{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:14px;text-decoration:none;color:#fff;border-bottom:2px solid var(--red)}
+.site span{color:var(--red)}
 footer{padding:36px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid #161616}
 footer img{height:28px;width:auto}
 </style>
@@ -99,6 +103,7 @@ footer img{height:28px;width:auto}
     <div class="brand">
       <img src="../img/feds_logo.png" alt="FEDS" width="96" height="34">
       <div class="bk ov"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>ONEVIEW</div>
+      <a class="site" href="../">futurearth.co <span aria-hidden="true">&#8599;</span></a>
     </div>
     <p class="tag event">E-Summit 2026 · IIT Bombay · Living Lab</p>
     <h1>See.<br>Understand.<br><span class="red">Protect.</span></h1>
@@ -158,9 +163,9 @@ footer img{height:28px;width:auto}
   <section aria-labelledby="h-for">
     <p class="tag"><b>[</b> Built for <b>]</b></p>
     <h2 id="h-for">Critical sites that <span class="red">can't go dark.</span></h2>
-    <div class="chips">
-      <span class="chip">Power plants</span><span class="chip">Ports</span><span class="chip">Defence sites</span><span class="chip">Airports</span><span class="chip">Command centres</span>
-    </div>
+    <ul class="chips">
+      <li class="chip">Power plants</li><li class="chip">Ports</li><li class="chip">Defence sites</li><li class="chip">Airports</li><li class="chip">Command centres</li>
+    </ul>
   </section>
 
   <!-- 6 · Founders -->
